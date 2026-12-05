@@ -1,1 +1,103 @@
-
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>GLaDOS Jr. — AI companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09060e;--panel:#171020;--text:#f5eafa;--muted:#b7a5c4;--cyan:#ff941f;--violet:#a77bca;--line:#b98adb35}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 78% 8%,#4d286b70,transparent 36%),radial-gradient(ellipse at 12% 45%,#29163b88,transparent 40%),var(--bg);color:var(--text);font-family:"Space Grotesk",Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:700 20px "Space Grotesk";letter-spacing:1px;text-shadow:2px 2px #4a2858}.brand span{color:var(--cyan)}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}
+.pill{border:1px solid #7cf3e34d;border-radius:99px;padding:10px 15px;color:var(--cyan);font-size:13px}
+.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:70px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+h1{font:700 clamp(46px,8vw,82px)/1.04 "Space Grotesk";letter-spacing:-3px;margin:25px 0}
+h1 em{font-style:normal;color:transparent;background:linear-gradient(100deg,#ff9b22,#ffd07a 48%,#bd91d8);background-clip:text}
+.lead{max-width:550px;color:#b2bbcc;font-size:18px;line-height:1.8}
+.actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:14px 20px;border-radius:6px;font-weight:700;background:linear-gradient(110deg,#ff941f,#ffc15c);color:#081014;box-shadow:0 8px 35px #7cf3e326}
+.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--text);box-shadow:none}
+.visual{height:440px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;width:360px;height:360px;border:1px solid #9b8cff38;border-radius:50%;box-shadow:0 0 100px #7b68ff1e,inset 0 0 80px #7b68ff12}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #7cf3e327;border-radius:50%;inset:28px}
+.orbit:after{inset:62px;border-color:#ffffff17}
+.core{width:210px;height:210px;border:12px solid #796284;border-radius:8px;transform:rotate(-8deg);background:linear-gradient(135deg,#d0b4d8 0 18%,#55425f 18% 31%,#19121f 31% 72%,#33243b 72%);box-shadow:8px 8px 0 #09060e,0 0 55px #ff941f55;display:grid;place-items:center;position:relative;image-rendering:pixelated}
+.eye{width:62px;height:82px;border:8px solid #9b795a;border-radius:5px;background:#ff9b16;box-shadow:0 0 18px #ff941f,0 0 48px #ff781c;transform:rotate(8deg);image-rendering:pixelated}
+.float{position:absolute;padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:#111521d9;backdrop-filter:blur(12px);font-size:13px;color:#dce3f1}
+.f1{top:55px;right:0}.f2{bottom:64px;left:0}.f3{bottom:18px;right:35px;color:var(--cyan)}
+section{padding:85px 0}
+.kicker{color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h2{font:600 clamp(34px,5vw,54px)/1.1 "Space Grotesk";letter-spacing:-2px;margin:15px 0 18px}
+.sub{color:var(--muted);line-height:1.8;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}
+.card{padding:25px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#382448aa,#170f20dd);box-shadow:4px 4px 0 #08050b;min-height:190px}
+.icon{font-size:23px}.card h3{font:600 19px "Space Grotesk";margin:20px 0 9px}.card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.quote{border:1px solid #7cf3e333;border-radius:8px;padding:30px;background:linear-gradient(145deg,#542b4b88,#24152fdd);font:500 22px/1.6 "Space Grotesk"}
+.quote small{display:block;color:var(--cyan);font:13px Manrope;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){h1{font-size:clamp(42px,12vw,64px);letter-spacing:-2px}.hero{grid-template-columns:1fr;padding:55px 0 20px;gap:0}.visual{height:370px}.orbit{width:290px;height:290px}.core{width:170px;height:170px}.eye{width:58px;height:58px}.navlinks{display:none}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr}h1{letter-spacing:-3px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav>
+<a class="brand" href="#">GLaDOS <span>Jr.</span></a>
+<div class="navlinks"><a href="#about">О боте</a><a href="#features">Возможности</a><a href="#creator">Создатель</a></div>
+<a class="pill" href="#features">AI companion ↗</a>
+</nav>
+</header>
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow"><i class="dot"></i> Your curious AI companion</div>
+<h1>Умный.<br><em>Чуть саркастичный.</em></h1>
+<p class="lead">GLaDOS Jr. — ИИ-бот для живого общения, полезных ответов и свежих идей. Научный пафос — по желанию. Хорошая беседа — всегда.</p>
+<div class="actions"><a class="btn" href="#features">Исследовать возможности <span>↘</span></a><a class="btn secondary" href="#about">Познакомиться</a></div>
+</div>
+<div class="visual" aria-label="Абстрактный образ ИИ">
+<div class="orbit"></div><div class="core"><div class="eye"></div></div>
+<div class="float f1">● Слушаю внимательно</div><div class="float f2">Идеи в обработке…</div><div class="float f3">SYSTEM ONLINE</div>
+</div>
+</div>
+<section id="about">
+<div class="wrap">
+<div class="kicker">01 / О проекте</div>
+<h2>Не просто бот.<br>Собеседник с характером.</h2>
+<p class="sub">GLaDOS Jr. создан для Discord: помогает разбираться в вопросах, придумывать новое и поддерживать разговор. Включи ИИ в выбранном канале командой /setai — и общайся без постоянных упоминаний.</p>
+</div>
+</section>
+<section id="features">
+<div class="wrap">
+<div class="kicker">02 / Возможности</div>
+<h2>Полезен. Быстр. Всегда на связи.</h2>
+<p class="sub">Набор возможностей для комфортного общения на сервере.</p>
+<div class="grid">
+<article class="card"><div class="icon">✦</div><h3>Умные ответы</h3><p>Объясняет темы, помогает с идеями и отвечает понятным языком.</p></article>
+<article class="card"><div class="icon">⌘</div><h3>Отдельный AI-канал</h3><p>Команда /setai включает общение без упоминаний; /unsetai отключает его в выбранном канале.</p></article>
+<article class="card"><div class="icon">◷</div><h3>Помнит контекст</h3><p>Учитывает недавние сообщения, чтобы разговор был связным и естественным.</p></article>
+</div>
+</div>
+</section>
+<section id="creator">
+<div class="wrap about">
+<div><div class="kicker">03 / Создатель</div><h2>Сделано с интересом.</h2><p class="sub">GLaDOS Jr. создан <strong style="color:var(--text)">mmcblk0p28</strong> — для общения, экспериментов и хороших идей.</p></div>
+<div class="quote">«Даже искусственный интеллект ценит хороший вопрос. Особенно если в нём есть немного науки.»<small>— GLaDOS Jr.</small></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 GLaDOS Jr.</span><span>Создатель: mmcblk0p28</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Наверх ↑</a></div></footer>
+</body>
+</html>
